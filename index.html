@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Portfolio of R.T. Darshini — Integrated M.Sc. Data Science student at Amrita Vishwa Vidyapeetham, interested in Machine Learning, Deep Learning, Statistical Inference and Artificial Intelligence." />
+<link rel="icon" href="data:," />
+<title>R.T. Darshini — Data Science Portfolio</title>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  /* ============================================================
+     EDIT YOUR PERSONAL LINKS IN ONE PLACE:
+     Search this file for "var LINKS" in the script at the
+     bottom and replace the "#" values with your real email,
+     GitHub and LinkedIn URLs.
+     ============================================================ */
+  :root{
+    --bg:#0a0d0d;
+    --bg-2:#0e1212;
+    --panel:#111717;
+    --panel-2:#141d1d;
+    --line:rgba(255,255,255,.09);
+    --line-teal:rgba(45,212,191,.28);
+    --text:#f4f7f6;
+    --body:#c7d2cf;
+    --muted:#93a7a3;
+    --teal:#2dd4bf;
+    --teal-deep:#0f766e;
+    --error:#fda4af;
+    --radius:20px;
+    --nav-h:76px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--body);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--teal-deep);color:#fff}
+  h1,h2,h3{font-family:"Outfit",system-ui,sans-serif;color:var(--text);line-height:1.12;margin:0}
+  a{color:inherit}
+  button,input,textarea{font:inherit}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+  .wrap{width:min(1120px,100% - 3rem);margin-inline:auto}
+
+  /* ---------- navigation ---------- */
+  header.nav{
+    position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:110;
+    background:rgba(10,13,13,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;padding:.35rem .1rem}
+  .logo-round{
+    width:48px;height:48px;flex:none;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,#14b8a6,var(--teal-deep) 62%,#0b4f4a);
+    border:2px solid rgba(45,212,191,.55);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Outfit",sans-serif;font-weight:800;font-size:1.02rem;letter-spacing:.01em;color:#fff;
+    box-shadow:0 8px 22px rgba(15,118,110,.4);
+  }
+  .brand-name{display:flex;flex-direction:column;line-height:1.15}
+  .brand-name strong{font-family:"Outfit",sans-serif;font-size:1.22rem;font-weight:700;color:var(--text);letter-spacing:-.01em}
+  .brand-name small{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--teal)}
+  .nav-links{display:flex;align-items:center;gap:.3rem;list-style:none;margin:0;padding:0}
+  .nav-links a{
+    display:inline-flex;align-items:center;min-height:44px;padding:.55rem .95rem;border-radius:999px;
+    color:var(--body);text-decoration:none;font-weight:600;font-size:.97rem;
+    transition:color .25s ease,background .25s ease;
+  }
+  .nav-links a:hover{color:#fff;background:rgba(45,212,191,.09)}
+  .nav-links a.active{color:#04211d;background:var(--teal)}
+  .menu-btn{
+    display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:12px;
+    background:var(--panel);color:var(--text);cursor:pointer;align-items:center;justify-content:center;
+  }
+  .menu-btn svg{width:22px;height:22px}
+  .mobile-menu{
+    display:none;position:fixed;top:var(--nav-h);left:0;right:0;z-index:105;
+    background:rgba(13,17,17,.98);border-bottom:1px solid var(--line);padding:.6rem 1.5rem 1.1rem;
+  }
+  .mobile-menu.open{display:block}
+  .mobile-menu a{
+    display:flex;align-items:center;justify-content:space-between;min-height:52px;
+    color:var(--text);text-decoration:none;font-family:"Outfit",sans-serif;font-size:1.15rem;font-weight:600;
+    border-bottom:1px solid var(--line);padding:.4rem .1rem;
+  }
+  .mobile-menu a:last-child{border-bottom:0}
+  .mobile-menu a span{color:var(--teal);font-family:"IBM Plex Mono",monospace;font-size:.8rem}
+  .mobile-menu a.active{color:var(--teal)}
+
+  /* ---------- pages (one page shown at a time) ---------- */
+  main{padding-top:var(--nav-h)}
+  .page{padding:4.2rem 0 3.5rem;min-height:calc(100vh - var(--nav-h));position:relative}
+  .js .page{display:none}
+  .js .page.active{display:block;animation:pageIn .5s ease both}
+  @keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .page-head{max-width:720px;margin-bottom:3rem}
+  .page-num{
+    display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;
+    border:1px solid var(--line-teal);color:var(--teal);font-family:"IBM Plex Mono",monospace;font-size:.85rem;
+    margin-bottom:1.1rem;background:rgba(15,118,110,.12);
+  }
+  .page-head h2{font-size:clamp(2.2rem,4.5vw,3.1rem);font-weight:700;letter-spacing:-.02em}
+  .page-head p{margin:1rem 0 0;color:var(--muted);font-size:1.05rem}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:52px;
+    padding:.8rem 1.7rem;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;
+    border:1px solid transparent;cursor:pointer;transition:transform .25s ease,background .25s ease,border-color .25s ease,color .25s ease;
+  }
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn-primary{background:var(--teal-deep);color:#fff}
+  .btn-primary:hover{background:#12877c;transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--text);border-color:rgba(255,255,255,.22)}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px)}
+  .chip{
+    border:1px solid var(--line-teal);color:#99f6e4;background:rgba(15,118,110,.12);
+    border-radius:999px;padding:.38rem .9rem;font-size:.88rem;font-weight:600;
+  }
+
+  /* prev / next page pager */
+  .pager{
+    display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+    margin-top:4rem;padding-top:1.8rem;border-top:1px solid var(--line);
+  }
+  .pager a{
+    display:inline-flex;align-items:center;gap:.7rem;min-height:52px;text-decoration:none;
+    color:var(--muted);font-weight:600;padding:.6rem .4rem;transition:color .25s ease;
+  }
+  .pager a strong{color:var(--text);font-family:"Outfit",sans-serif;font-size:1.05rem}
+  .pager a:hover,.pager a:hover strong{color:var(--teal)}
+  .pager svg{width:18px;height:18px;color:var(--teal);flex:none}
+  .pager .spacer{flex:1}
+
+  /* ---------- home ---------- */
+  .hero{overflow:hidden;background:
+      radial-gradient(720px 460px at 88% 0%,rgba(15,118,110,.20),transparent 65%),
+      radial-gradient(560px 420px at -10% 90%,rgba(15,118,110,.12),transparent 65%),
+      var(--bg)}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px);
+    background-size:34px 34px;
+    mask-image:linear-gradient(to bottom,black 55%,transparent 96%);
+    -webkit-mask-image:linear-gradient(to bottom,black 55%,transparent 96%);
+  }
+  .hero .wrap{position:relative}
+  .hero-rings{position:absolute;right:-140px;top:-60px;width:460px;height:460px;pointer-events:none;opacity:.5}
+  .hero-welcome{color:var(--teal);font-weight:700;font-size:1.05rem;margin:0 0 1rem}
+  .hero h1{font-size:clamp(2.9rem,6.4vw,4.9rem);font-weight:800;letter-spacing:-.03em;max-width:14ch}
+  .hero h1 .name{color:var(--teal)}
+  .hero-role{margin:1.3rem 0 0;font-family:"Outfit",sans-serif;font-size:clamp(1.2rem,2.4vw,1.5rem);font-weight:600;color:var(--text);max-width:34rem}
+  .hero-intro{margin:1.15rem 0 0;max-width:38rem;font-size:1.07rem}
+  .hero-intro strong{color:var(--text)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.2rem}
+  .hero-socials{display:flex;align-items:center;gap:.8rem;margin-top:2.1rem}
+  .hero-socials p{margin:0 .3rem 0 0;color:var(--muted);font-size:.92rem;font-weight:600}
+  .icon-link{
+    width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+    display:inline-flex;align-items:center;justify-content:center;color:var(--body);text-decoration:none;
+    transition:color .25s ease,border-color .25s ease,transform .25s ease,background .25s ease;
+  }
+  .icon-link svg{width:21px;height:21px}
+  .icon-link:hover{color:#04211d;background:var(--teal);border-color:var(--teal);transform:translateY(-3px)}
+  .interests{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:2.4rem}
+
+  .explore{margin-top:4.5rem}
+  .explore h2{font-size:1.5rem;margin-bottom:1.2rem}
+  .explore-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .explore-list a{
+    display:flex;align-items:center;gap:1.2rem;min-height:68px;padding:.9rem .4rem;
+    border-bottom:1px solid var(--line);text-decoration:none;transition:background .25s ease,padding-left .25s ease;
+  }
+  .explore-list a:hover{background:rgba(45,212,191,.05);padding-left:1rem}
+  .explore-list .n{font-family:"IBM Plex Mono",monospace;color:var(--teal);font-size:.85rem;flex:none;width:2rem}
+  .explore-list .t{font-family:"Outfit",sans-serif;font-size:1.2rem;font-weight:600;color:var(--text);flex:none}
+  .explore-list .d{color:var(--muted);font-size:.95rem}
+  .explore-list svg{width:18px;height:18px;margin-left:auto;color:var(--teal);flex:none}
+
+  .opportunities{
+    margin-top:3rem;background:linear-gradient(140deg,rgba(15,118,110,.22),var(--panel));
+    border:1px solid var(--line-teal);border-radius:26px;padding:2.2rem;
+    display:flex;flex-wrap:wrap;align-items:center;gap:1.6rem;justify-content:space-between;
+  }
+  .opportunities .avail{display:inline-flex;align-items:center;gap:.55rem;color:#99f6e4;font-weight:700;font-size:.92rem;margin:0 0 .6rem}
+  .opportunities .avail i{width:9px;height:9px;border-radius:50%;background:var(--teal);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,212,191,.45)}70%{box-shadow:0 0 0 9px rgba(45,212,191,0)}100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}}
+  .opportunities h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.01em}
+  .opportunities p{margin:.6rem 0 0;color:var(--muted);max-width:34rem}
+  .opportunities .actions{display:flex;flex-wrap:wrap;gap:.8rem}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:start}
+  .about-copy p{margin:0 0 1.25rem;font-size:1.08rem}
+  .about-copy p strong{color:var(--text)}
+  .about-copy .lead{font-size:1.22rem;color:var(--text);font-family:"Outfit",sans-serif;font-weight:500;line-height:1.5}
+  .drives{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:2rem}
+  .drives h3{font-size:1.2rem;margin-bottom:.6rem}
+  .drives ul{list-style:none;margin:0;padding:0}
+  .drives li{display:flex;gap:1rem;padding:1.05rem 0;border-top:1px solid var(--line)}
+  .drives li:first-child{border-top:0}
+  .drives .dot{width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none;margin-top:.5rem}
+  .drives strong{display:block;color:var(--text);font-family:"Outfit",sans-serif}
+  .drives span{color:var(--muted);font-size:.96rem}
+
+  /* ---------- skills ---------- */
+  .skill-group{margin-bottom:3rem}
+  .skill-group:last-of-type{margin-bottom:0}
+  .skill-group h3{font-size:1.35rem;margin-bottom:.4rem}
+  .skill-group>p{margin:0 0 1.4rem;color:var(--muted)}
+  .skill-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .skill-list li{
+    display:flex;align-items:baseline;gap:1.4rem;padding:1.5rem .4rem;border-bottom:1px solid var(--line);
+    transition:background .25s ease,padding-left .25s ease;
+  }
+  .skill-list li:hover{background:rgba(45,212,191,.05);padding-left:1rem}
+  .skill-list .n{font-family:"IBM Plex Mono",monospace;color:var(--teal);font-size:.85rem;flex:none;width:2rem}
+  .skill-list .name{font-family:"Outfit",sans-serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:700;color:var(--text);flex:none;min-width:11rem;letter-spacing:-.01em}
+  .skill-list .desc{color:var(--muted)}
+
+  /* ---------- projects ---------- */
+  .project-grid{display:grid;grid-template-columns:minmax(0,780px);gap:1.4rem;align-items:stretch}
+  .project-card{
+    display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+  }
+  .project-card:hover{transform:translateY(-5px);border-color:var(--line-teal);box-shadow:0 24px 50px rgba(0,0,0,.42)}
+  .project-art{height:210px;background:#0c1212;border-bottom:1px solid var(--line)}
+  .project-art svg{width:100%;height:100%;display:block}
+  .project-body{display:flex;flex-direction:column;flex:1;padding:1.9rem}
+  .project-status{
+    align-self:flex-start;border-radius:999px;padding:.34rem .9rem;font-size:.82rem;font-weight:700;
+    background:rgba(15,118,110,.16);border:1px solid var(--line-teal);color:#99f6e4;margin-bottom:1rem;
+  }
+  .project-body h3{font-size:1.55rem;line-height:1.25;margin-bottom:.7rem}
+  .project-body p{margin:0;color:var(--muted)}
+  .project-body p + p{margin-top:.8rem}
+  .project-tech{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin:1.3rem 0 0;padding:0}
+  .project-tech li{
+    font-size:.82rem;font-weight:700;color:#99f6e4;background:rgba(15,118,110,.14);
+    border:1px solid rgba(45,212,191,.2);border-radius:999px;padding:.28rem .75rem;
+  }
+  .project-card.upcoming{
+    border-style:dashed;border-color:rgba(45,212,191,.4);background:rgba(15,118,110,.05);
+    align-items:flex-start;justify-content:center;padding:2.2rem;
+  }
+  .project-card.upcoming .plus{
+    width:56px;height:56px;border-radius:50%;border:1.5px dashed var(--line-teal);color:var(--teal);
+    display:flex;align-items:center;justify-content:center;margin-bottom:1.3rem;
+  }
+  .project-card.upcoming .plus svg{width:24px;height:24px}
+  .project-card.upcoming h3{font-size:1.4rem;margin-bottom:.6rem}
+  .project-card.upcoming p{color:var(--muted);margin:0}
+
+  /* ---------- education ---------- */
+  .edu-card{
+    position:relative;background:linear-gradient(150deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:26px;padding:2.8rem;overflow:hidden;
+  }
+  .edu-card::after{
+    content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;
+    border:1px solid rgba(45,212,191,.25);box-shadow:0 0 0 34px rgba(45,212,191,.04),0 0 0 68px rgba(45,212,191,.03);
+    pointer-events:none;
+  }
+  .edu-icon{width:58px;height:58px;border-radius:50%;background:rgba(15,118,110,.16);border:1px solid var(--line-teal);display:flex;align-items:center;justify-content:center;color:var(--teal);margin-bottom:1.6rem}
+  .edu-icon svg{width:28px;height:28px}
+  .edu-degree{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 .7rem}
+  .edu-card h3{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;max-width:16ch}
+  .edu-inst{font-family:"Outfit",sans-serif;font-size:1.25rem;font-weight:600;color:var(--teal);margin:.8rem 0 1.3rem}
+  .edu-card .edu-copy{margin:0;color:var(--muted);max-width:38rem;font-size:1.05rem;position:relative;z-index:1}
+  .edu-focus{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:2rem;position:relative;z-index:1}
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.5rem;align-items:start}
+  .contact-intro{font-size:1.08rem;margin:0 0 2rem;max-width:26rem}
+  .contact-list{display:grid;gap:1rem}
+  .contact-item{
+    display:flex;align-items:center;gap:1.1rem;background:var(--panel);border:1px solid var(--line);
+    border-radius:16px;padding:1.15rem 1.3rem;text-decoration:none;min-height:72px;
+    transition:border-color .25s ease,transform .25s ease;
+  }
+  .contact-item:hover{border-color:var(--line-teal);transform:translateX(5px)}
+  .contact-item .c-icon{
+    width:48px;height:48px;flex:none;border-radius:50%;background:rgba(15,118,110,.16);
+    border:1px solid var(--line-teal);display:flex;align-items:center;justify-content:center;color:var(--teal);
+  }
+  .contact-item .c-icon svg{width:22px;height:22px}
+  .contact-item small{display:block;color:var(--muted);font-weight:600;font-size:.85rem}
+  .contact-item strong{color:var(--text);font-size:1rem;word-break:break-word}
+  .contact-item .arrow{margin-left:auto;color:var(--muted);flex:none}
+  .contact-item .arrow svg{width:18px;height:18px;display:block}
+
+  form.contact-form{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:2.1rem}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+  .field{margin-bottom:1.15rem}
+  .field label{display:block;color:var(--text);font-weight:700;font-size:.95rem;margin-bottom:.45rem}
+  .field input,.field textarea{
+    width:100%;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;
+    color:var(--text);padding:.85rem 1rem;min-height:52px;transition:border-color .25s ease,box-shadow .25s ease;
+  }
+  .field textarea{min-height:140px;resize:vertical}
+  .field input::placeholder,.field textarea::placeholder{color:#5f7470}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(45,212,191,.16)}
+  .field [aria-invalid="true"]{border-color:rgba(253,164,175,.65)}
+  .field-error{display:none;color:var(--error);font-size:.88rem;font-weight:600;margin:.45rem 0 0}
+  .field-error.show{display:block}
+  .form-note{color:var(--muted);font-size:.92rem;margin:1rem 0 0}
+  .form-note strong{color:#99f6e4}
+  .form-result{display:none;border-radius:14px;padding:1.15rem 1.25rem;margin-top:1.3rem;font-size:.97rem}
+  .form-result.show{display:block}
+  .form-result.success{background:rgba(15,118,110,.16);border:1px solid var(--line-teal);color:#ccfbf1}
+  .form-result.error{background:rgba(190,24,60,.12);border:1px solid rgba(253,164,175,.4);color:#ffe4e6}
+  .form-result strong{display:block;color:#fff;margin-bottom:.3rem;font-family:"Outfit",sans-serif}
+  .form-result .btn{margin-top:.9rem;min-height:46px;padding:.6rem 1.3rem;font-size:.94rem}
+
+  /* ---------- toast ---------- */
+  #toast{
+    position:fixed;left:50%;bottom:calc(1.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,140%);z-index:130;width:max-content;max-width:min(92vw,520px);
+    background:#12201e;border:1px solid var(--line-teal);color:#e6fffb;border-radius:14px;
+    padding:.95rem 1.25rem;font-size:.95rem;font-weight:600;box-shadow:0 20px 46px rgba(0,0,0,.55);
+    transition:transform .4s ease;text-align:center;
+  }
+  #toast.show{transform:translate(-50%,0)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .about-grid,.contact-grid{grid-template-columns:1fr;gap:2.6rem}
+    .project-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:820px){
+    .nav-links{display:none}
+    .menu-btn{display:inline-flex}
+  }
+  @media (max-width:640px){
+    .wrap{width:calc(100% - 2.4rem)}
+    .page{padding:3rem 0 2.8rem}
+    .brand-name small{display:none}
+    .explore-list .d{display:none}
+    .skill-list li{flex-wrap:wrap;gap:.3rem 1rem}
+    .skill-list .name{min-width:0}
+    .skill-list .desc{flex-basis:100%;padding-left:3rem}
+    .form-row{grid-template-columns:1fr}
+    form.contact-form{padding:1.5rem}
+    .edu-card{padding:1.9rem}
+    .hero-actions{flex-direction:column;align-items:stretch}
+    .hero-actions .btn{width:100%}
+    .hero-rings{width:300px;height:300px;right:-150px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#home" aria-label="Darshini — home page">
+      <span class="logo-round" aria-hidden="true">RT</span>
+      <span class="brand-name"><strong>Darshini</strong><small>Data Science</small></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#home" data-nav="home" class="active">Home</a></li>
+        <li><a href="#about" data-nav="about">About</a></li>
+        <li><a href="#skills" data-nav="skills">Skills</a></li>
+        <li><a href="#projects" data-nav="projects">Projects</a></li>
+        <li><a href="#education" data-nav="education">Education</a></li>
+        <li><a href="#contact" data-nav="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+  <a href="#home" data-nav="home">Home <span>01</span></a>
+  <a href="#about" data-nav="about">About <span>02</span></a>
+  <a href="#skills" data-nav="skills">Skills <span>03</span></a>
+  <a href="#projects" data-nav="projects">Projects <span>04</span></a>
+  <a href="#education" data-nav="education">Education <span>05</span></a>
+  <a href="#contact" data-nav="contact">Contact <span>06</span></a>
+</nav>
+
+<main>
+  <!-- ================= HOME PAGE ================= -->
+  <section class="page hero" id="home" aria-label="Home">
+    <svg class="hero-rings" viewBox="0 0 460 460" aria-hidden="true">
+      <g fill="none" stroke="rgba(45,212,191,.35)">
+        <circle cx="230" cy="230" r="90"/><circle cx="230" cy="230" r="150" opacity=".6"/>
+        <circle cx="230" cy="230" r="210" opacity=".35"/>
+      </g>
+      <circle cx="320" cy="230" r="6" fill="#2dd4bf"/>
+      <circle cx="124" cy="124" r="5" fill="#2dd4bf" opacity=".8"/>
+      <circle cx="230" cy="20" r="4" fill="#99f6e4" opacity=".7"/>
+    </svg>
+    <div class="wrap">
+      <p class="hero-welcome">Welcome to my portfolio</p>
+      <h1>Hi, I&rsquo;m <span class="name">R.T. Darshini.</span></h1>
+      <p class="hero-role">This is where I share what I&rsquo;m learning, building and working towards in Data Science.</p>
+      <p class="hero-intro">I&rsquo;m in my fourth year of the <strong>Integrated M.Sc. in Data Science</strong> at Amrita Vishwa Vidyapeetham. My interests lie in <strong>Machine Learning, Deep Learning, Statistical Inference and Artificial Intelligence</strong> &mdash; and I enjoy using analytical thinking to turn data into practical solutions for real-world problems.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">View My Projects
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#about">More About Me</a>
+      </div>
+      <div class="hero-socials">
+        <p>Find me on</p>
+        <a class="icon-link" href="https://github.com/darshini-rt" data-link="github" target="_blank" rel="noopener" aria-label="GitHub profile — darshini-rt">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
+        <a class="icon-link" href="https://www.linkedin.com/in/darshini-r-t-a4494632a" data-link="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn profile — darshini-r-t-a4494632a">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
+        </a>
+      </div>
+      <div class="interests" aria-label="Areas of interest">
+        <span class="chip">Machine Learning</span>
+        <span class="chip">Deep Learning</span>
+        <span class="chip">Statistical Inference</span>
+        <span class="chip">Artificial Intelligence</span>
+      </div>
+
+      <div class="explore">
+        <h2>Explore my portfolio</h2>
+        <ul class="explore-list">
+          <li><a href="#about"><span class="n">01</span><span class="t">About</span><span class="d">Who I am and what drives me</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="#skills"><span class="n">02</span><span class="t">Skills</span><span class="d">The languages and methods I work with</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="#projects"><span class="n">03</span><span class="t">Projects</span><span class="d">What I have built and what is in progress</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="#education"><span class="n">04</span><span class="t">Education</span><span class="d">My academic journey in Data Science</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="#contact"><span class="n">05</span><span class="t">Contact</span><span class="d">Let&rsquo;s connect and start a conversation</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        </ul>
+      </div>
+
+      <div class="opportunities">
+        <div>
+          <p class="avail"><i aria-hidden="true"></i> Open to opportunities</p>
+          <h2>Looking for Data Science internships<br />and project collaborations</h2>
+          <p>I&rsquo;m keen to apply what I&rsquo;m learning to real problems, work with a team, and keep growing as a data scientist. If you have an opportunity in mind, I&rsquo;d love to hear about it.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contact">Get in Touch</a>
+          <a class="btn btn-ghost" href="#projects">
+            View My Projects
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT PAGE ================= -->
+  <section class="page" id="about" aria-label="About">
+    <div class="wrap">
+      <div class="page-head">
+        <span class="page-num">01</span>
+        <h2>About Me</h2>
+        <p>A little about who I am, how I think, and what I&rsquo;m working towards.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p class="lead">I&rsquo;m a Data Science student who enjoys asking questions of data &mdash; and finding honest, useful answers in it.</p>
+          <p>My journey into this field began with curiosity: how can numbers, patterns and models help us understand the world a little better? That curiosity has grown into a genuine interest in <strong>Machine Learning, Deep Learning and Statistical Inference</strong>, and in the way these ideas can be applied to real problems that matter to people.</p>
+          <p>I like learning by doing. Whether it is writing code, working through a statistical idea, or building a model, I try to understand not just <em>how</em> something works, but <em>why</em> it works. I&rsquo;m steadily strengthening my technical knowledge and practical skills, and I enjoy collaborating, exchanging ideas and learning from others along the way.</p>
+          <p>Right now, I&rsquo;m focused on growing as a data scientist &mdash; building projects, deepening my understanding of intelligent systems, and preparing to contribute to work where data makes a real difference.</p>
+        </div>
+        <aside class="drives" aria-label="What drives me">
+          <h3>What drives me</h3>
+          <ul>
+            <li><span class="dot" aria-hidden="true"></span><span><strong>Curiosity</strong><span>Asking better questions before jumping to answers.</span></span></li>
+            <li><span class="dot" aria-hidden="true"></span><span><strong>Analytical thinking</strong><span>Breaking problems down and reasoning with evidence.</span></span></li>
+            <li><span class="dot" aria-hidden="true"></span><span><strong>Continuous learning</strong><span>Picking up new tools and ideas, one step at a time.</span></span></li>
+            <li><span class="dot" aria-hidden="true"></span><span><strong>Practical impact</strong><span>Building solutions that are useful in the real world.</span></span></li>
+          </ul>
+        </aside>
+      </div>
+      <nav class="pager" aria-label="Page navigation">
+        <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Previous page <strong>Home</strong></a>
+        <a href="#skills">Next page <strong>Skills</strong> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS PAGE ================= -->
+  <section class="page" id="skills" aria-label="Skills">
+    <div class="wrap">
+      <div class="page-head">
+        <span class="page-num">02</span>
+        <h2>My Skills</h2>
+        <p>The languages, libraries, methods and tools I use to work with data and build intelligent solutions.</p>
+      </div>
+
+      <div class="skill-group">
+        <h3>Programming &amp; Databases</h3>
+        <p>For analysing data, querying databases and building models.</p>
+        <ul class="skill-list">
+          <li><span class="n">01</span><span class="name">Python</span><span class="desc">My main language for data analysis and building machine learning models.</span></li>
+          <li><span class="n">02</span><span class="name">SQL</span><span class="desc">Querying, organising and managing structured data in databases.</span></li>
+          <li><span class="n">03</span><span class="name">R</span><span class="desc">Statistical analysis and exploring data through visualisation.</span></li>
+          <li><span class="n">04</span><span class="name">MySQL</span><span class="desc">Storing and querying structured data in relational databases.</span></li>
+        </ul>
+      </div>
+
+      <div class="skill-group">
+        <h3>Working with Data</h3>
+        <p>For cleaning, exploring and understanding data.</p>
+        <ul class="skill-list">
+          <li><span class="n">05</span><span class="name">Pandas</span><span class="desc">Cleaning, organising and analysing tabular data in Python.</span></li>
+          <li><span class="n">06</span><span class="name">NumPy</span><span class="desc">Working with numerical data and arrays in Python.</span></li>
+          <li><span class="n">07</span><span class="name">Data Analysis</span><span class="desc">Finding patterns and insights that help answer real questions.</span></li>
+          <li><span class="n">08</span><span class="name">Statistical Inference</span><span class="desc">Drawing conclusions from data using statistical reasoning.</span></li>
+        </ul>
+      </div>
+
+      <div class="skill-group">
+        <h3>Artificial Intelligence</h3>
+        <p>For teaching computers to learn patterns from data.</p>
+        <ul class="skill-list">
+          <li><span class="n">09</span><span class="name">Machine Learning</span><span class="desc">Building models that learn from data to predict and classify.</span></li>
+          <li><span class="n">10</span><span class="name">Deep Learning</span><span class="desc">Neural networks for complex tasks such as image classification.</span></li>
+          <li><span class="n">11</span><span class="name">CNN</span><span class="desc">Convolutional neural networks for learning from images.</span></li>
+        </ul>
+      </div>
+
+      <div class="skill-group">
+        <h3>Charts &amp; Dashboards</h3>
+        <p>For presenting data clearly so it is easy to understand.</p>
+        <ul class="skill-list">
+          <li><span class="n">12</span><span class="name">Data Visualization</span><span class="desc">Turning data into clear charts and visuals that tell a story.</span></li>
+          <li><span class="n">13</span><span class="name">Matplotlib</span><span class="desc">Creating charts and plots to explore and present data in Python.</span></li>
+          <li><span class="n">14</span><span class="name">Seaborn</span><span class="desc">Building clear statistical visualisations in Python.</span></li>
+          <li><span class="n">15</span><span class="name">Power BI</span><span class="desc">Building dashboards and reports that make data easy to explore.</span></li>
+          <li><span class="n">16</span><span class="name">Tableau</span><span class="desc">Creating interactive visualisations and dashboards from data.</span></li>
+          <li><span class="n">17</span><span class="name">Excel</span><span class="desc">Organising, analysing and summarising data in spreadsheets.</span></li>
+        </ul>
+      </div>
+
+      <div class="skill-group">
+        <h3>Tools</h3>
+        <p>For writing code, running notebooks and sharing my work.</p>
+        <ul class="skill-list">
+          <li><span class="n">18</span><span class="name">Jupyter Notebook</span><span class="desc">Writing and running Python code interactively for analysis.</span></li>
+          <li><span class="n">19</span><span class="name">Google Colab</span><span class="desc">Running notebooks and experiments in the cloud.</span></li>
+          <li><span class="n">20</span><span class="name">VS Code</span><span class="desc">Writing, editing and organising my code.</span></li>
+          <li><span class="n">21</span><span class="name">Git</span><span class="desc">Tracking changes and managing versions of my code.</span></li>
+          <li><span class="n">22</span><span class="name">GitHub</span><span class="desc">Storing, sharing and collaborating on projects online.</span></li>
+        </ul>
+      </div>
+
+      <nav class="pager" aria-label="Page navigation">
+        <a href="#about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Previous page <strong>About</strong></a>
+        <a href="#projects">Next page <strong>Projects</strong> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS PAGE ================= -->
+  <section class="page" id="projects" aria-label="Projects">
+    <div class="wrap">
+      <div class="page-head">
+        <span class="page-num">03</span>
+        <h2>My Projects</h2>
+        <p>Work where I have applied data science and deep learning ideas to practical problems.</p>
+      </div>
+      <div class="project-grid">
+
+        <article class="project-card featured">
+          <div class="project-art" aria-hidden="true">
+            <svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice">
+              <rect width="560" height="220" fill="#0c1212"/>
+              <g fill="none" stroke="rgba(45,212,191,.5)">
+                <circle cx="280" cy="110" r="88" stroke-width="1.4" opacity=".55"/>
+                <circle cx="280" cy="110" r="66" stroke-width="1.6"/>
+                <circle cx="280" cy="110" r="44" stroke-width="1.4" opacity=".7"/>
+                <path d="M280 22v176M192 110h176" stroke-width="1" opacity=".4"/>
+              </g>
+              <path d="M244 86c16-18 50-16 64 4 11 17 5 43-14 55-20 12-50 5-59-16-7-16-2-32 9-43Z" fill="rgba(15,118,110,.35)" stroke="#2dd4bf" stroke-width="2"/>
+              <circle cx="306" cy="92" r="14" fill="#2dd4bf" opacity=".9"/>
+              <circle cx="306" cy="92" r="24" fill="none" stroke="#2dd4bf" stroke-width="1.4" opacity=".6"/>
+              <g fill="#99f6e4"><circle cx="90" cy="52" r="3"/><circle cx="468" cy="62" r="3"/><circle cx="118" cy="172" r="3"/><circle cx="452" cy="164" r="3"/></g>
+              <text x="28" y="200" fill="#5f7470" font-family="IBM Plex Mono, monospace" font-size="11">MRI &middot; IMAGE CLASSIFICATION</text>
+            </svg>
+          </div>
+          <div class="project-body">
+            <span class="project-status">Featured Project</span>
+            <h3>Brain Tumor Classification Using MRI Images</h3>
+            <p>A deep learning project that classifies brain MRI images into different tumor categories. The model learns visual patterns from MRI scans so that each image can be identified and grouped by the type of tumor it shows.</p>
+            <p>It explores how deep learning can support medical imaging &mdash; helping make the analysis of brain scans faster and more consistent.</p>
+            <ul class="project-tech"><li>Deep Learning</li><li>CNN</li><li>MRI Images</li><li>Image Classification</li></ul>
+          </div>
+        </article>
+
+      </div>
+      <nav class="pager" aria-label="Page navigation">
+        <a href="#skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Previous page <strong>Skills</strong></a>
+        <a href="#education">Next page <strong>Education</strong> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION PAGE ================= -->
+  <section class="page" id="education" aria-label="Education">
+    <div class="wrap">
+      <div class="page-head">
+        <span class="page-num">04</span>
+        <h2>Education</h2>
+        <p>The academic foundation behind my interest in data and intelligent systems.</p>
+      </div>
+      <article class="edu-card">
+        <div class="edu-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 10 5-10 5L2 9l10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/></svg>
+        </div>
+        <p class="edu-degree">Integrated M.Sc.</p>
+        <h3>Data Science</h3>
+        <p class="edu-inst">Amrita Vishwa Vidyapeetham</p>
+        <p class="edu-copy">A programme that brings together statistics, programming and machine learning &mdash; building the analytical foundation I use to understand data, reason with evidence and develop intelligent solutions to real-world problems.</p>
+        <div class="edu-focus" aria-label="Areas of study">
+          <span class="chip">Statistics</span>
+          <span class="chip">Machine Learning</span>
+          <span class="chip">Deep Learning</span>
+          <span class="chip">Artificial Intelligence</span>
+          <span class="chip">Programming</span>
+        </div>
+      </article>
+      <nav class="pager" aria-label="Page navigation">
+        <a href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Previous page <strong>Projects</strong></a>
+        <a href="#contact">Next page <strong>Contact</strong> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT PAGE ================= -->
+  <section class="page" id="contact" aria-label="Contact">
+    <div class="wrap">
+      <div class="page-head">
+        <span class="page-num">05</span>
+        <h2>Let&rsquo;s Connect</h2>
+        <p>I&rsquo;m always interested in learning, connecting and exploring new opportunities. Feel free to reach out!</p>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <p class="contact-intro">You can reach me through the links below, or write a message using the form.</p>
+          <div class="contact-list">
+            <a class="contact-item" href="mailto:darshinirt86@gmail.com" data-link="email" aria-label="Email Darshini at darshinirt86@gmail.com">
+              <span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+              <span><small>Email</small><strong data-link-text="email">darshinirt86@gmail.com</strong></span>
+              <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            </a>
+            <a class="contact-item" href="https://www.linkedin.com/in/darshini-r-t-a4494632a" data-link="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn profile — darshini-r-t-a4494632a">
+              <span class="c-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0Z"/></svg></span>
+              <span><small>LinkedIn</small><strong data-link-text="linkedin">linkedin.com/in/darshini-r-t-a4494632a</strong></span>
+              <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            </a>
+            <a class="contact-item" href="https://github.com/darshini-rt" data-link="github" target="_blank" rel="noopener" aria-label="GitHub profile — darshini-rt">
+              <span class="c-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+              <span><small>GitHub</small><strong data-link-text="github">github.com/darshini-rt</strong></span>
+              <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="f-name">Your Name</label>
+              <input id="f-name" name="name" type="text" placeholder="Enter your name" autocomplete="name" />
+              <p class="field-error" id="e-name" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Your Email</label>
+              <input id="f-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" />
+              <p class="field-error" id="e-email" role="alert"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-subject">Subject</label>
+            <input id="f-subject" name="subject" type="text" placeholder="What would you like to talk about?" />
+            <p class="field-error" id="e-subject" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" placeholder="Write your message here&hellip;"></textarea>
+            <p class="field-error" id="e-message" role="alert"></p>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%">
+            Open in My Email App
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg>
+          </button>
+          <p class="form-note"><strong>Please note:</strong> submitting this form opens your own email app with your message addressed to <strong>darshinirt86@gmail.com</strong> and the subject and message filled in. Nothing is sent from this website itself &mdash; just press send in your email app to deliver it to Darshini.</p>
+          <div class="form-result" id="formResult" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+      <nav class="pager" aria-label="Page navigation">
+        <a href="#education"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Previous page <strong>Education</strong></a>
+        <a href="#home">Back to <strong>Home</strong> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  /* ==========================================================
+     EDIT YOUR LINKS HERE — replace each "#" with your real
+     details and every button on the page updates automatically.
+     Add your email, GitHub and LinkedIn so visitors can
+     actually reach you.
+     ========================================================== */
+  var LINKS = {
+    email:    "mailto:darshinirt86@gmail.com",
+    github:   "https://github.com/darshini-rt",
+    linkedin: "https://www.linkedin.com/in/darshini-r-t-a4494632a"
+  };
+  /* ========================================================== */
+
+  (function () {
+    "use strict";
+
+    /* ----- toast ----- */
+    var toast = document.getElementById("toast");
+    var toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 4600);
+    }
+
+    /* ----- page-style navigation: one page at a time ----- */
+    var PAGES = ["home", "about", "skills", "projects", "education", "contact"];
+    var TITLES = {
+      home: "R.T. Darshini — Data Science Portfolio",
+      about: "About Me — R.T. Darshini",
+      skills: "My Skills — R.T. Darshini",
+      projects: "My Projects — R.T. Darshini",
+      education: "Education — R.T. Darshini",
+      contact: "Let's Connect — R.T. Darshini"
+    };
+    function currentPage() {
+      var id = (window.location.hash || "#home").replace("#", "");
+      return PAGES.indexOf(id) !== -1 ? id : "home";
+    }
+    function showPage(id, moveFocus) {
+      PAGES.forEach(function (p) {
+        document.getElementById(p).classList.toggle("active", p === id);
+      });
+      document.querySelectorAll("[data-nav]").forEach(function (a) {
+        var on = a.getAttribute("data-nav") === id;
+        a.classList.toggle("active", on);
+        if (on) { a.setAttribute("aria-current", "page"); } else { a.removeAttribute("aria-current"); }
+      });
+      document.title = TITLES[id];
+      /* Land at the top of the new page instantly (no smooth scroll
+         through the page that just replaced the old one). */
+      try { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); }
+      catch (e) { window.scrollTo(0, 0); }
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      if (moveFocus) {
+        var heading = document.querySelector("#" + id + " h1, #" + id + " h2");
+        if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus({ preventScroll: true }); }
+      }
+    }
+    window.addEventListener("hashchange", function () { showPage(currentPage(), true); });
+    showPage(currentPage(), false);
+
+    /* ----- personal + project links ----- */
+    var labels = { email: "email address", github: "GitHub profile link", linkedin: "LinkedIn profile link" };
+    document.querySelectorAll("[data-link]").forEach(function (el) {
+      var key = el.getAttribute("data-link");
+      if (LINKS[key] && LINKS[key] !== "#") {
+        el.setAttribute("href", LINKS[key]);
+        if (key !== "email") { el.setAttribute("target", "_blank"); el.setAttribute("rel", "noopener"); }
+      } else {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          showToast("This " + labels[key] + " still needs to be added — Darshini, add your real one in the LINKS settings to activate it.");
+        });
+      }
+    });
+    /* ----- mobile menu ----- */
+    var menuBtn = document.getElementById("menuBtn");
+    var mobileMenu = document.getElementById("mobileMenu");
+    function setMenu(open) {
+      mobileMenu.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+    menuBtn.addEventListener("click", function () {
+      setMenu(!mobileMenu.classList.contains("open"));
+    });
+    mobileMenu.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () { setMenu(false); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setMenu(false);
+    });
+
+    /* ----- contact form ----- */
+    var form = document.getElementById("contactForm");
+    var result = document.getElementById("formResult");
+    var rules = [
+      { id: "name",    test: function (v) { return v.trim().length >= 2; },
+        msg: "Please enter your name (at least 2 characters)." },
+      { id: "email",   test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); },
+        msg: "Please enter a valid email address, e.g. you@example.com." },
+      { id: "subject", test: function (v) { return v.trim().length >= 3; },
+        msg: "Please add a short subject (at least 3 characters)." },
+      { id: "message", test: function (v) { return v.trim().length >= 10; },
+        msg: "Please write a message of at least 10 characters." }
+    ];
+    function validateField(rule) {
+      var input = document.getElementById("f-" + rule.id);
+      var error = document.getElementById("e-" + rule.id);
+      var ok = rule.test(input.value);
+      input.setAttribute("aria-invalid", String(!ok));
+      error.textContent = ok ? "" : rule.msg;
+      error.classList.toggle("show", !ok);
+      return ok;
+    }
+    rules.forEach(function (rule) {
+      var input = document.getElementById("f-" + rule.id);
+      input.addEventListener("blur", function () { if (input.value) validateField(rule); });
+      input.addEventListener("input", function () {
+        if (input.getAttribute("aria-invalid") === "true") validateField(rule);
+      });
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var firstBad = null;
+      rules.forEach(function (rule) {
+        if (!validateField(rule) && !firstBad) firstBad = document.getElementById("f-" + rule.id);
+      });
+      result.className = "form-result show";
+      if (firstBad) {
+        result.classList.add("error");
+        result.innerHTML = "<strong>Please check the form</strong>Some fields need attention before your message can be prepared.";
+        firstBad.focus();
+        return;
+      }
+      var name = document.getElementById("f-name").value.trim();
+      var email = document.getElementById("f-email").value.trim();
+      var subject = document.getElementById("f-subject").value.trim();
+      var message = document.getElementById("f-message").value.trim();
+      var composed = "Subject: " + subject + "\n\n" + message + "\n\n— " + name + " (" + email + ")";
+
+      /* Open the visitor's email app addressed to Darshini's inbox
+         (darshinirt86@gmail.com) with subject and message filled in.
+         Nothing is sent from this site — the visitor presses send
+         in their own email app. A button is also shown in case the
+         automatic open is blocked. */
+      if (LINKS.email && LINKS.email !== "#") {
+        var to = LINKS.email.replace(/^mailto:/, "");
+        var mailHref = "mailto:" + to +
+          "?subject=" + encodeURIComponent(subject) +
+          "&body=" + encodeURIComponent(message + "\n\n— " + name + " (" + email + ")");
+        var mail = document.createElement("a");
+        mail.href = mailHref;
+        document.body.appendChild(mail);
+        mail.click();
+        document.body.removeChild(mail);
+        result.classList.add("success");
+        result.innerHTML =
+          "<strong>Opening your email app…</strong>" +
+          "Your message is addressed to " + to + " with the subject and message filled in — " +
+          "just press send there to deliver it to Darshini. Nothing has been sent from this website yet." +
+          '<br><a class="btn btn-ghost" href="' + mailHref + '">Open Email App</a>';
+        result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+
+      result.classList.add("success");
+      result.innerHTML =
+        "<strong>Thank you, " + name.replace(/[<>&"]/g, "") + " — your message is ready.</strong>" +
+        "This form is not connected to an inbox yet, so nothing has been sent to anyone. " +
+        "Copy your message below and send it by email or LinkedIn." +
+        '<br><button type="button" class="btn btn-ghost" id="copyMsgBtn">Copy My Message</button>';
+      var copyBtn = document.getElementById("copyMsgBtn");
+      copyBtn.addEventListener("click", function () {
+        function done() { copyBtn.textContent = "Copied ✓"; showToast("Message copied — paste it into your email to send."); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(composed).then(done, function () { fallbackCopy(); });
+        } else { fallbackCopy(); }
+        function fallbackCopy() {
+          var ta = document.createElement("textarea");
+          ta.value = composed;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); }
+          catch (err) { showToast("Copy failed — please select and copy your message manually."); }
+          document.body.removeChild(ta);
+        }
+      });
+      result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  })();
+</script>
+</body>
+</html>
